@@ -52,3 +52,4 @@ pre.out{white-space:pre-wrap;font-family:inherit;background:var(--card2);border:
 .lsrc{font-size:.8rem;color:var(--mu);border-top:1px dashed var(--bd);padding-top:8px;margin-top:12px;line-height:1.7}
 .dgm{max-width:420px;margin:10px auto;display:block}
 .dgm text{fill:var(--tx);font-size:11px}.dgm .dm{fill:var(--mu);font-size:9px}
+.steps-dgm{display:block;width:100%;height:auto;margin:8px 0;overflow-x:auto}
