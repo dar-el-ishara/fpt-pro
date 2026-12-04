@@ -41,3 +41,14 @@ pre.out{white-space:pre-wrap;font-family:inherit;background:var(--card2);border:
 .repwrap{overflow-x:auto;background:#cbd5e1;padding:8px;border-radius:12px}#repArea{width:794px;margin:auto}
 @media(max-width:860px){.side{position:fixed;bottom:0;top:auto;height:auto;width:100%;display:flex;overflow-x:auto;z-index:20;border-inline-end:0;border-top:1px solid var(--bd);padding:4px}.side .brand{display:none}.side a{flex-direction:column;gap:0;padding:4px 10px;font-size:.7rem;white-space:nowrap}.grid2,.g2{grid-template-columns:1fr}.main{width:100%}}
 @media print{@page{size:A4;margin:0}body.printing .side,body.printing .top,body.printing .banner,body.printing .ph,body.printing .view>.card,body.printing .toast{display:none!important}body.printing .repwrap{background:none;padding:0;overflow:visible}body.printing .view{padding:0;max-width:none}body.printing{background:#fff}body.printing .rb{break-inside:avoid}}
+/* deep lessons */
+.lesson summary b{font-size:1.02rem}.lbody{padding-top:6px}
+.lintro{font-size:.95rem;color:var(--tx);background:var(--card2);padding:8px 12px;border-radius:8px;border-inline-start:3px solid var(--ac)}
+.lh{color:var(--ac);margin:14px 0 4px;font-size:.95rem}
+.lbody p{line-height:1.9;margin:4px 0}
+.lsteps,.lmist{padding-inline-start:22px;line-height:1.9}.lsteps li,.lmist li{margin:3px 0}
+.lexample{background:var(--card2);padding:8px 12px;border-radius:8px;line-height:1.9}
+.lterms dt{font-weight:700;color:var(--ac);margin-top:6px}.lterms dd{margin:0;padding-inline-start:12px;line-height:1.8;color:var(--tx)}
+.lsrc{font-size:.8rem;color:var(--mu);border-top:1px dashed var(--bd);padding-top:8px;margin-top:12px;line-height:1.7}
+.dgm{max-width:420px;margin:10px auto;display:block}
+.dgm text{fill:var(--tx);font-size:11px}.dgm .dm{fill:var(--mu);font-size:9px}
