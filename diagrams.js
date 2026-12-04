@@ -71,3 +71,53 @@ pitch:(zones)=>{const Z={gk:[200,315],cb1:[140,255],cb2:[260,255],lb:[60,230],rb
  `<rect x="120" y="15" width="160" height="55" fill="none" stroke="${B}" stroke-width="2"/><rect x="120" y="275" width="160" height="55" fill="none" stroke="${B}" stroke-width="2"/>`+dots+
  lbl(200,342,'المراكز المضيئة هي موضوع هذا الدرس (الشكل توضيحي لطريقة 4-2-3-1)','dm'))}
 }})();
+
+// Numbered step illustrations: one drawn panel per written step (dark/red/orange, Arabic only).
+function stepGlyph(kind,x,y){
+ var R='#e5484d',O='#f76b15',T='#e8e8e8';
+ if(kind==='cone')return '<path d="M'+(x-9)+','+(y+8)+' L'+x+','+(y-10)+' L'+(x+9)+','+(y+8)+' Z" fill="'+O+'"/><rect x="'+(x-12)+'" y="'+(y+8)+'" width="24" height="3" rx="1.5" fill="'+O+'"/>';
+ if(kind==='ball')return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+T+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+R+'"/>';
+ if(kind==='watch')return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+O+'" stroke-width="2"/><path d="M'+x+','+y+' L'+x+','+(y-6)+' M'+x+','+y+' L'+(x+4)+','+y+'" stroke="'+O+'" stroke-width="2" stroke-linecap="round"/><rect x="'+(x-2)+'" y="'+(y-13)+'" width="4" height="4" fill="'+O+'"/>';
+ if(kind==='whistle')return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="'+R+'" stroke-width="2"/><path d="M'+(x+5)+','+(y-5)+' L'+(x+13)+','+(y-9)+' L'+(x+13)+','+(y-3)+' L'+(x+6)+','+y+'" stroke="'+R+'" stroke-width="2" fill="none"/>';
+ if(kind==='run')return '<circle cx="'+x+'" cy="'+(y-10)+'" r="3.5" fill="'+T+'"/><path d="M'+x+','+(y-6)+' L'+(x-1)+','+(y+2)+' L'+(x-6)+','+(y+10)+' M'+(x-1)+','+(y+2)+' L'+(x+6)+','+(y+9)+' M'+x+','+(y-4)+' L'+(x-8)+','+y+' M'+x+','+(y-4)+' L'+(x+8)+','+(y-7)+'" stroke="'+T+'" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M'+(x+12)+','+(y+12)+' L'+(x+20)+','+(y+12)+'" stroke="'+R+'" stroke-width="2"/><path d="M'+(x+12)+','+(y+8)+' L'+(x+18)+','+(y+8)+'" stroke="'+R+'" stroke-width="2"/>';
+ if(kind==='arrow')return '<path d="M'+(x-12)+','+y+' L'+(x+8)+','+y+' M'+(x+2)+','+(y-6)+' L'+(x+10)+','+y+' L'+(x+2)+','+(y+6)+'" stroke="'+O+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+ return '<circle cx="'+x+'" cy="'+(y-9)+'" r="3.5" fill="'+T+'"/><path d="M'+x+','+(y-5)+' L'+x+','+(y+5)+' M'+x+','+(y-2)+' L'+(x-7)+','+(y+2)+' M'+x+','+(y-2)+' L'+(x+7)+','+(y+2)+' M'+x+','+(y+5)+' L'+(x-5)+','+(y+13)+' M'+x+','+(y+5)+' L'+(x+5)+','+(y+13)+'" stroke="'+T+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+}
+function stepKindOf(txt){
+ if(/مخروط|مخاريط|علامة/.test(txt))return 'cone';
+ if(/كرة|بالكرة/.test(txt))return 'ball';
+ if(/ساعة|وقت|ثانية|ثواني|دقيقة|توقيت/.test(txt))return 'watch';
+ if(/صافرة|إشارة/.test(txt))return 'whistle';
+ if(/جري|اركض|سبرينت|يركض|سرعة/.test(txt))return 'run';
+ if(/اتجاه|غيّر|التفاف|استدارة|يمين|يسار/.test(txt))return 'arrow';
+ return 'player';
+}
+function wrapAr(t,max){var words=t.split(/\s+/),lines=[],cur='';for(var i=0;i<words.length;i++){var w=words[i];if((cur+' '+w).trim().length>max&&cur){lines.push(cur.trim());cur=w}else cur=cur+' '+w;if(lines.length===3)break}if(cur&&lines.length<3)lines.push(cur.trim());if(lines.length===3&&words.join(' ').length>lines.join(' ').length)lines[2]=lines[2].replace(/…?$/,'')+'…';return lines}
+window.stepIllustration=function(steps){
+ if(!steps||!steps.length)return '';
+ var pw=150,ph=170,gap=10,n=steps.length,W=(pw+gap)*n+gap;
+ var s='<svg viewBox="0 0 '+W+' '+(ph+gap*2)+'" xmlns="http://www.w3.org/2000/svg" class="dgm steps-dgm" dir="rtl" role="img" aria-label="رسومات خطوات التمرين مرقمة">';
+ for(var i=0;i<n;i++){
+  var x=W-gap-(i+1)*pw-i*gap,y=gap;
+  s+='<rect x="'+x+'" y="'+y+'" width="'+pw+'" height="'+ph+'" rx="10" fill="#14161d" stroke="#2a2f3a"/>';
+  s+='<circle cx="'+(x+pw-20)+'" cy="'+(y+20)+'" r="13" fill="#e5484d"/><text x="'+(x+pw-20)+'" y="'+(y+25)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">'+(i+1)+'</text>';
+  s+=stepGlyph(stepKindOf(steps[i]),x+pw/2,y+62);
+  var lines=wrapAr(steps[i],16);
+  for(var j=0;j<lines.length;j++)s+='<text x="'+(x+pw/2)+'" y="'+(y+105+j*15)+'" text-anchor="middle" font-size="11" fill="#e8e8e8">'+lines[j].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';
+ }
+ s+='</svg>';
+ return s;
+};
+
+// After all scripts load, wrap renderLessonBody to append numbered step illustrations after the written steps.
+window.addEventListener('load',function(){
+ if(typeof renderLessonBody!=='function'||renderLessonBody._stepsWrapped)return;
+ var orig=renderLessonBody;
+ var wrapped=function(l){
+  var html=orig(l);
+  if(l&&l.steps&&l.steps.length)html=html.replace(/<ol class="lsteps">[\s\S]*?<\/ol>/,function(m){return m+window.stepIllustration(l.steps)});
+  return html;
+ };
+ wrapped._stepsWrapped=true;
+ window.renderLessonBody=wrapped;
+});
