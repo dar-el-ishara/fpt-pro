@@ -430,9 +430,22 @@ function compareOut(sel){const crit=cmp.crit;const m=sel.map(p=>{const t=latestS
 function bindCompare(){const s=$('#cs');if(!s)return;s.onchange=e=>{cmp.squad=e.target.value;render()};$$('.cpl').forEach(c=>c.onchange=()=>{let ids=$$('.cpl').filter(x=>x.checked).map(x=>x.value);if(ids.length>4){c.checked=false;toast(L('حد أقصى 4 لاعبين','Max 4 players'),true);ids=ids.filter(i=>i!==c.value)}cmp.ids=ids;render()});$$('.ccr').forEach(c=>c.onchange=()=>{cmp.crit=$$('.ccr').filter(x=>x.checked).map(x=>x.value);render()})}
 // ---------- Tests library ----------
 function viewTests(){return pageHead(L('مكتبة الاختبارات البدنية','Physical test library'))+`<p class="note">${L('وصف عام لإجراء الاختبارات. لا نقدم معايير أو أرقاماً مرجعية لأن المعايير تختلف حسب العمر والبيئة. راجع مصدراً رسمياً للبروتوكول قبل الاعتماد على النتائج.','General descriptions only. No norms or reference numbers are provided because they depend on age and environment. Check a formal source for the exact protocol before relying on results.')}</p>`+
- [...new Set(TESTS.map(t=>t[1]))].map(g=>`<h3 class="gh">${L(TESTS.find(t=>t[1]===g)[1],TESTS.find(t=>t[1]===g)[2])}</h3>`+TESTS.filter(t=>t[1]===g).map(t=>`<details class="card"><summary><b>${L(t[3],t[4])}</b> <small class="muted">${t[5]} · ${t[6]?L('الأقل أفضل','lower is better'):L('الأعلى أفضل','higher is better')}</small></summary><p><b>${L('الهدف','Purpose')}:</b> ${L(t[7],t[8])}</p><p><b>${L('الأدوات','Equipment')}:</b> ${L(t[9],t[10])}</p><p><b>${L('البروتوكول','Protocol')}:</b> ${L(t[11],t[12])}</p><p><b>${L('وحدة القياس','Unit')}:</b> ${t[5]}</p></details>`).join('')).join('')}
+ [...new Set(TESTS.map(t=>t[1]))].map(g=>`<h3 class="gh">${L(TESTS.find(t=>t[1]===g)[1],TESTS.find(t=>t[1]===g)[2])}</h3>`+TESTS.filter(t=>t[1]===g).map(t=>`<details class="card"><summary><b>${L(t[3],t[4])}</b> <small class="muted">${t[5]} · ${t[6]?L('الأقل أفضل','lower is better'):L('الأعلى أفضل','higher is better')}</small></summary><p><b>${L('الهدف','Purpose')}:</b> ${L(t[7],t[8])}</p><p><b>${L('الأدوات','Equipment')}:</b> ${L(t[9],t[10])}</p><p><b>${L('البروتوكول','Protocol')}:</b> ${L(t[11],t[12])}</p><p><b>${L('وحدة القياس','Unit')}:</b> ${t[5]}</p>${LESSONS['test:'+t[0]]?`<h4 class="lh">${L('الدرس الكامل','Full lesson')}</h4><div class="lbody">${renderLessonBody(LESSONS['test:'+t[0]])}</div>`:''}</details>`).join('')).join('')}
 // ---------- Learn ----------
-function viewLearn(){return pageHead(L('المركز التعليمي','Educational center'))+EDU.map(e=>`<details class="card"><summary><b>${L(e[1],e[2])}</b></summary><p>${L(e[3],e[4])}</p></details>`).join('')}
+// ---------- Deep lessons renderer ----------
+function renderLessonBody(l){return `${l.intro?`<p class="lintro">${esc(l.intro)}</p>`:''}${l.dgm?lessonDiagram(l.dgm):''}${(l.secs||[]).map(s=>`<h4 class="lh">${esc(s[0])}</h4><p>${esc(s[1])}</p>`).join('')}${l.steps?`<h4 class="lh">${L('خطوات التنفيذ','Steps')}</h4><ol class="lsteps">${l.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${l.example?`<h4 class="lh">${L('مثال عملي','Practical example')}</h4><p class="lexample">${esc(l.example)}</p>`:''}${l.mistakes?`<h4 class="lh">${L('أخطاء شائعة','Common mistakes')}</h4><ul class="lmist">${l.mistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${l.terms?`<h4 class="lh">${L('مصطلحات مهمة','Key terms')}</h4><dl class="lterms">${l.terms.map(t=>`<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join('')}</dl>`:''}${l.src?`<p class="lsrc">📚 ${L('المصادر التي اعتمد عليها هذا الدرس','Sources this lesson is based on')}: ${esc(l.src)}</p>`:''}`}
+function lessonItem(k){const l=LESSONS[k];if(!l)return'';return `<details class="card lesson"><summary><b>${esc(l.t)}</b>${l.e?` <small class="muted">${esc(l.e)}</small>`:''}</summary><div class="lbody">${renderLessonBody(l)}</div></details>`}
+function lessonCount(){return Object.keys(LESSONS).length}
+function viewLearn(){
+ const cats=[['edu',L('أساسيات التقييم والمتابعة','Evaluation fundamentals'),EDU.map(e=>'edu:'+e[0])],
+ ['test',L('دروس الاختبارات البدنية','Physical test lessons'),TESTS.map(t=>'test:'+t[0])],
+ ['tech',L('دروس المهارات الفنية','Technical skill lessons'),TECH.map(t=>'tech:'+t[0])],
+ ['tac',L('دروس المهارات التكتيكية','Tactical skill lessons'),TAC.map(t=>'tac:'+t[0])],
+ ['pos',L('دروس المراكز','Position lessons'),POS.map(p=>'pos:'+p[0])]];
+ const total=lessonCount();
+ return pageHead(L('المركز التعليمي','Educational center'))+
+ `<p class="note">${L('دروس كاملة بشرح مفصّل: عدد الدروس المتاحة الآن','Full lessons with detailed explanation. Lessons available now')}: <b>${total}</b>. ${L('المحتوى التعليمي باللغة العربية، وكل درس يذكر مصادره التي اعتمد عليها فعلاً.','Lesson content is in Arabic; every lesson lists the sources it actually used.')}</p>`+
+ cats.map(c=>{const items=c[2].filter(k=>LESSONS[k]);if(!items.length)return'';return `<h3 class="gh">${c[1]} <small class="muted">(${items.length})</small></h3>`+items.map(lessonItem).join('')}).join('')}
 
 ;
 'use strict';
@@ -618,5 +631,3 @@ window.addEventListener('hashchange',()=>{if(route[0]==='player'||true){}render(
 function boot(){loadDB();const st=document.createElement('style');st.textContent=`@font-face{font-family:Cairo;src:url(data:font/ttf;base64,${window.CAIRO64}) format('truetype');font-weight:200 1000}`;document.head.appendChild(st);
  const id=sessionStorage.getItem('me');ME=id?DB.users.find(u=>u.id===id)||null:null;lastAct=Date.now();render()}
 window.addEventListener('DOMContentLoaded',boot);
-
-;
