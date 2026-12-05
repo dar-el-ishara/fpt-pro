@@ -1,3 +1,15 @@
+// شاشة التعريف: النص كله هنا في ثابت واحد لتسهيل تعديله.
+const APP_INTRO={
+ title:'تتبع أداء لاعبي كرة القدم',
+ lead:'تطبيق للمدرب: يسجّل تقييمات لاعبيه واختباراتهم البدنية، ويبني لكل لاعب خطة تطوير، بدل الاعتماد على الانطباع بعد المباراة.',
+ points:[
+  ['تقييم ومتابعة','سجّل تقييم كل لاعب في المهارات الفنية والتكتيكية والمراكز، وقارن فترتين لترى التغير الحقيقي.'],
+  ['اختبارات بدنية موثّقة','أجرِ اختبارات السرعة والرشاقة والقوة، وسجّل النتيجة بنفس الظروف كل مرة، ومقارنة كل لاعب بنفسه فقط.'],
+  ['دروس وخطة تطوير','دروس مشروحة من الصفر مع رسومات، وخطط تطوير فردية تُبنى على نقاط الضعف المسجلة.']],
+ cta:'ابدأ',
+ reopen:'ما هذا التطبيق؟',
+ reopenBody:'يفتح شاشة التعريف مرة أخرى، ويشرح ما يفعله التطبيق في ثلاث نقاط.'
+};
 // Catalogs: skills, tests, positions, exercises, education. No normative values are included on purpose.
 const TECH=[
 ['ball_control','التحكم بالكرة','Ball control'],['first_touch','اللمسة الأولى','First touch'],['short_pass','التمرير القصير','Short passing'],['long_pass','التمرير الطويل','Long passing'],['pass_acc','دقة التمرير','Passing accuracy'],['dribbling','المراوغة','Dribbling'],['ball_mastery','إتقان الكرة','Ball mastery'],['shoot_acc','دقة التسديد','Shooting accuracy'],['finishing','إنهاء الهجمات','Finishing'],['weak_foot','القدم الضعيفة','Weak foot'],['crossing','العرضيات','Crossing'],['heading','الضربات الرأسية','Heading'],['att_1v1','مواجهة هجومية 1ضد1','1v1 attacking'],['def_1v1','مواجهة دفاعية 1ضد1','1v1 defending']];
@@ -315,6 +327,13 @@ function viewSquad(id){const s=SQ(id);if(!s||!mySquads().includes(s))return empt
  return pageHead(esc(s.name)+' '+demoTag(s),`<button class="btn" data-act="newPlayer">+ ${L('لاعب','Player')}</button><a class="btn ghost" href="#/reports/squad/${id}">${L('تقرير الفريق','Squad report')}</a>`)+
  `<div class="kpis">${kpi(L('اللاعبون','Players'),ps.length)}${kpi(L('متوسط التقني','Avg technical'),pct(avg(rows.map(r=>r.tech))))}${kpi(L('متوسط التكتيكي','Avg tactical'),pct(avg(rows.map(r=>r.tac))))}${kpi(L('متوسط الحضور','Avg attendance'),pct(avg(rows.map(r=>r.att))))}</div>
  <div class="card"><div class="tbl"><table><thead><tr><th>${L('اللاعب','Player')}</th><th>${L('المركز','Pos')}</th><th>${L('العمر','Age')}</th><th>${L('تقني','Tech')}</th><th>${L('تكتيك','Tac')}</th><th>${L('حضور','Att')}</th></tr></thead><tbody>${rows.map(r=>`<tr onclick="go('#/player/${r.p.id}')"><td>${esc(r.p.name)} ${demoTag(r.p)}</td><td>${posName(r.p.pos)}</td><td>${age(r.p.dob)??'-'}</td><td>${pct(r.tech)}</td><td>${pct(r.tac)}</td><td>${pct(r.att)}</td></tr>`).join('')||`<tr><td colspan="6" class="muted">${L('لا لاعبين','No players')}</td></tr>`}</tbody></table></div></div>`}
+
+// ---------- شاشة التعريف (أول تشغيل) ----------
+function introSeen(){try{return !!localStorage.getItem('fpt_intro')}catch(e){return true}}
+function introView(){const g=APP_INTRO;
+ return `<div class="intro"><h1>${esc(g.title)}</h1><p class="lead">${esc(g.lead)}</p><ul>${g.points.map((p,i)=>`<li><span class="num">${i+1}</span><span><b>${esc(p[0])}</b><em>${esc(p[1])}</em></span></li>`).join('')}</ul><button class="go" data-act="introDone">${esc(g.cta)}</button></div>`}
+A.introDone=()=>{try{localStorage.setItem('fpt_intro','1')}catch(e){}render()};
+A.showIntro=()=>{try{localStorage.removeItem('fpt_intro')}catch(e){}render()};
 'use strict';
 const TABS=[['overview','نظرة عامة','Overview'],['tech','التقييم الفني','Technical'],['tac','التقييم التكتيكي','Tactical'],['pos','حسب المركز','By position'],['phys','البدني','Physical'],['match','المباريات','Matches'],['att','الحضور','Attendance'],['plan','خطة التطوير','Development']];
 function viewPlayer(id){const p=P(id);if(!p||!canSee(id))return emptyState(L('اللاعب غير متاح','Player not available'));
@@ -605,6 +624,7 @@ A.playerCard=async el=>{const p=P(el.dataset.id),s=playerScores(p.id),sw=strongW
 function viewSettings(){const S=DB.settings;
  return pageHead(L('الإعدادات','Settings'))+`<div class="card"><h3>${L('عام','General')}</h3>${isAdmin()?field(L('اسم الأكاديمية (يظهر في التقارير)','Academy name (shown in reports)'),`<input id="sacad" maxlength="60" value="${esc(S.academy)}">`):''}${field(L('المقياس الافتراضي للتقييم','Default rating scale'),`<select id="sscale">${[3,5,10,20,100].map(v=>opt(v,'1–'+v,S.scale)).join('')}</select>`)}
  <div class="row"><button class="btn ghost" data-act="doLogout">${L('تسجيل الخروج','Sign out')}</button><button class="btn" data-act="saveSettings">${L('حفظ','Save')}</button></div></div>
+ <div class="card"><h3>${L('عن التطبيق','About')}</h3><p class="muted">${esc(APP_INTRO.reopenBody)}</p><button class="btn ghost" data-act="showIntro">${esc(APP_INTRO.reopen)}</button></div>
  <div class="card"><h3>${L('حسابي','My account')}</h3><p>${esc(ME.name)} · ${ME.role==='admin'?L('مدير','Administrator'):L('مدرب','Coach')}</p><button class="btn ghost" data-act="chPw">${L('تغيير كلمة المرور','Change password')}</button></div>
  ${isAdmin()?`<div class="card"><h3>${L('المستخدمون والصلاحيات','Users & permissions')}</h3><p class="note">${L('المدرب يرى فقط الفرق المعيّنة له. المدير فقط يدير المستخدمين والنسخ الاحتياطي والحذف الشامل.','A coach sees only squads assigned to them. Only the administrator manages users, backups and bulk deletion.')}</p>${DB.users.map(u=>`<div class="lrow"><span>${esc(u.name)} <small class="muted">@${esc(u.username)} · ${u.role==='admin'?L('مدير','admin'):L('مدرب','coach')}</small></span>${u.id!==ME.id?`<span><button class="link" data-act="resetPw" data-id="${u.id}">${L('كلمة مرور جديدة','Reset password')}</button> <button class="link dng" data-act="delUser" data-id="${u.id}">${L('حذف','Delete')}</button></span>`:''}</div>`).join('')}<button class="btn" data-act="newUser">+ ${L('مستخدم جديد','New user')}</button></div>
  <div class="card"><h3>${L('مهارات مخصصة','Custom skills')}</h3>${['tech','tac'].map(c=>(DB.customSkills[c]||[]).map(s=>`<div class="lrow"><span>${c==='tech'?L('فني','Tech'):L('تكتيكي','Tac')}: ${esc(s.ar)} ${s.en?'/ '+esc(s.en):''}</span><button class="link dng" data-act="delSkill" data-c="${c}" data-k="${s.key}">${L('حذف','Delete')}</button></div>`).join('')).join('')||`<p class="muted">${L('لا مهارات مخصصة','None')}</p>`}<button class="btn ghost" data-act="newSkill">+ ${L('مهارة','Skill')}</button></div>
@@ -639,7 +659,8 @@ A.loadDemo=()=>{if(DB.players.some(p=>p.demo))return toast(L('البيانات �
  save();toast(L('تم تحميل بيانات تجريبية مُعلَّمة','Labelled demo data loaded'));render()};
 // ---------- Router & boot ----------
 function parseRoute(){const h=(location.hash||'#/dash').slice(2).split('/');route=h.length&&h[0]?h:['dash']}
-function render(){const app=$('#app');document.documentElement.lang=lang();document.documentElement.dir=lang()==='ar'?'rtl':'ltr';document.body.className=(DB.settings.theme==='light'?'light':'')+(document.body.classList.contains('printing')?' printing':'');
+function render(){const app=$('#app');
+ if(!introSeen()){document.documentElement.lang='ar';document.documentElement.dir='rtl';document.body.className=(DB.settings.theme==='light'?'light':'');app.innerHTML=introView();arabize(app);return}document.documentElement.lang=lang();document.documentElement.dir=lang()==='ar'?'rtl':'ltr';document.body.className=(DB.settings.theme==='light'?'light':'')+(document.body.classList.contains('printing')?' printing':'');
  if(!ME){app.innerHTML=viewAuth();bindAuth();return}
  parseRoute();const r=route[0];let body;
  try{body=({dash:viewDash,players:viewPlayers,player:()=>viewPlayer(route[1]),squads:viewSquads,squad:()=>viewSquad(route[1]),att:viewAtt,compare:viewCompare,tests:viewTests,assistant:()=>viewAssistant(route[1]),reports:()=>viewReports(route[1],route[2]),learn:viewLearn,settings:viewSettings}[r]||viewDash)()}catch(e){console.error(e);body=`<div class="card"><p>${L('حدث خطأ في العرض','Render error')}: ${esc(e.message)}</p></div>`}
