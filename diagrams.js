@@ -193,7 +193,7 @@ const def=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${S}"/>`;
 const ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${S}"/>`;
 const cone=(x,y)=>`<path d="M${x-4} ${y+3} L${x} ${y-4} L${x+4} ${y+3} Z" fill="${O}"/>`;
 const arr=(d,c)=>`<path d="${d}" fill="none" stroke="${c||R}" stroke-width="2" stroke-linecap="round" marker-end="url(#${c===S?'ahd':'ah'})"/>`;
-const step=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="11" fill="${BG}" stroke="${S}" stroke-width="1.2"/><text x="${x}" y="${y+6.5}" text-anchor="middle" style="font-size:18px;fill:${S}">${ar(n)}</text></g>`;
+const step=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="12" fill="${BG}" stroke="${S}" stroke-width="1.2"/><text x="${x}" y="${y+7}" text-anchor="middle" style="font-size:20px;fill:${S}">${ar(n)}</text></g>`;
 const tx=(x,y,t,size)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:${size||12}px;fill:${S}">${t}</text>`;
 
 const D={
