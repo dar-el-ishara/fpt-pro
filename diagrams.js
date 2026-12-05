@@ -9,6 +9,7 @@ function lessonDiagram(key){
     root.querySelectorAll('text').forEach(function(t){
       var txt=(t.textContent||'').trim();
       if(!/[0-9\u0660-\u0669]/.test(txt)) return;
+      if(txt.length<=3&&/^[0-9\u0660-\u0669]+$/.test(txt)){try{t.style.setProperty('font-size','22px')}catch(e){}return}
       notes.push(txt); t.remove();
     });
     var line=notes.length?('<p class="dgmnotes">'+notes.map(function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}).join(' · ')+'</p>'):'';
