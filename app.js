@@ -144,7 +144,7 @@ const L=(ar,en)=>lang()==='ar'?ar:(en||ar);
 const nm=a=>lang()==='ar'?a[1]:a[2]; // for catalog arrays [key,ar,en]
 
 const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-function arabize(root){try{if(typeof lang==='function'&&lang()!=='ar')return;if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;while(n=w.nextNode())ns.push(n);for(const t of ns){const p=t.parentNode;if(!p)continue;const pn=p.nodeName;if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;const v=t.nodeValue;if(!/[0-9%]/.test(v))continue;t.nodeValue=v.replace(/[0-9]/g,c=>ARD[+c]).replace(/%/g,'٪')}}catch(e){}}
+function arabize(root){try{if(typeof lang==='function'&&lang()!=='ar')return;if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;while(n=w.nextNode())ns.push(n);for(const t of ns){const p=t.parentNode;if(!p)continue;const pn=p.nodeName;if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;const v=t.nodeValue;if(!/[0-9%]/.test(v))continue;t.nodeValue=v.replace(/(^|[^0-9.\u0660-\u0669])(0)(?![0-9.\u0660-\u0669])/g,(m,a)=>a+'صفر').replace(/[0-9]/g,c=>ARD[+c]).replace(/%/g,'٪');try{var fs=parseFloat(getComputedStyle(p).fontSize);if(fs<18){p.style.fontSize='18px';window.__numBump=(window.__numBump||0)+1}}catch(e){}}}catch(e){}}
 function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;const v=document.querySelector('.view');if(v)v.insertBefore(t,v.firstChild);else document.body.appendChild(t);setTimeout(()=>{if(t.parentNode)t.remove()},3200)}
 // ---------- auth ----------
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -513,7 +513,7 @@ function viewLearn(){
  const total=lessonCount();
  return pageHead(L('المركز التعليمي','Educational center'))+
  `<p class="note">${L('دروس كاملة بشرح مفصّل: عدد الدروس المتاحة الآن','Full lessons with detailed explanation. Lessons available now')}: <b>${total}</b>. ${L('المحتوى التعليمي باللغة العربية، وكل درس يذكر مصادره التي اعتمد عليها فعلاً.','Lesson content is in Arabic; every lesson lists the sources it actually used.')}</p>`+
- cats.map(c=>{const items=c[2].filter(k=>LESSONS[k]);if(!items.length)return'';return `<h3 class="gh">${c[1]} <small class="muted">· ${items.length} ${L('دروس','lessons')}</small></h3>`+items.map(lessonItem).join('')}).join('')}
+ cats.map(c=>{const items=c[2].filter(k=>LESSONS[k]);if(!items.length)return'';return `<h3 class="gh">${c[1]} <small class="muted">· <span class="cnt">${items.length}</span> ${L('دروس','lessons')}</small></h3>`+items.map(lessonItem).join('')}).join('')}
 'use strict';
 // ---------- Local assistant (rule-based, offline, uses only recorded data) ----------
 function analyze(pid){const evs=[...playerEvals(pid,'tech'),...playerEvals(pid,'tac')].sort((a,b)=>a.date.localeCompare(b.date));const keys={};
