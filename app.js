@@ -682,7 +682,7 @@ A.loadDemo=()=>{if(DB.players.some(p=>p.demo))return toast(L('البيانات �
 function parseRoute(){const h=(location.hash||'#/dash').slice(2).split('/');route=h.length&&h[0]?h:['dash']}
 function render(){const app=$('#app');
  if(!introSeen()){document.documentElement.lang='ar';document.documentElement.dir='rtl';document.body.className=(DB.settings.theme==='light'?'light':'');app.innerHTML=introView();arabize(app);return}document.documentElement.lang=lang();document.documentElement.dir=lang()==='ar'?'rtl':'ltr';document.body.className=(DB.settings.theme==='light'?'light':'')+(document.body.classList.contains('printing')?' printing':'');
- if(!ME){app.innerHTML=viewAuth();bindAuth();return}
+ if(!ME){app.innerHTML=viewAuth();arabize(app);fixNumDir(app);bindAuth();return}
  parseRoute();const r=route[0];let body;
  try{body=({dash:viewDash,players:viewPlayers,player:()=>viewPlayer(route[1]),squads:viewSquads,squad:()=>viewSquad(route[1]),att:viewAtt,compare:viewCompare,tests:viewTests,assistant:()=>viewAssistant(route[1]),reports:()=>viewReports(route[1],route[2]),learn:viewLearn,settings:viewSettings}[r]||viewDash)()}catch(e){console.error(e);body=`<div class="card"><p>${L('حدث خطأ في العرض','Render error')}: ${esc(e.message)}</p></div>`}
  const sy=window.scrollY;app.innerHTML=shell(body);arabize(app);fixNumDir(app);
