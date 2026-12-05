@@ -183,5 +183,5 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 .dgm .dm{font-size:11.5px}
 .note b{font-size:26px}
 /* تعليقات الرسومات: HTML تحت الرسم بحجم مقروء */
-.dgmnotes{font-size:18px;line-height:1.75;color:var(--mu);margin:6px 0 12px;padding-inline-start:14px;border-inline-start:3px solid var(--ac)}
+.dgmnotes{font-size:22px;line-height:1.75;color:var(--mu);margin:6px 0 12px;padding-inline-start:14px;border-inline-start:3px solid var(--ac)}
 .dgm{width:100%;max-width:340px}
