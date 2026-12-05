@@ -1,6 +1,22 @@
 'use strict';
 // SVG diagrams for lessons. All hand-drawn top-view course layouts; sizes not to scale.
-function lessonDiagram(key){return (window.DGMS&&DGMS[key])?DGMS[key]():''}
+function lessonDiagram(key){
+  var raw=(window.DGMS&&DGMS[key])?DGMS[key]():'';
+  if(!raw) return '';
+  try{
+    var doc=new DOMParser().parseFromString('<div>'+raw+'</div>','text/html');
+    var root=doc.body.firstChild, notes=[];
+    root.querySelectorAll('text').forEach(function(t){
+      var txt=(t.textContent||'').trim();
+      if(!/[0-9\u0660-\u0669]/.test(txt)) return;
+      var st=t.getAttribute('style')||'';
+      if(st.indexOf('font-size:18px')>=0) return;
+      notes.push(txt); t.remove();
+    });
+    var line=notes.length?('<p class="dgmnotes">'+notes.map(function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}).join(' · ')+'</p>'):'';
+    return root.innerHTML+line;
+  }catch(e){ return raw; }
+}
 window.DGMS=(function(){
 const C='#38bdf8',M='#93a1c0',B='#22304d';
 const cone=(x,y)=>`<path d="M${x-5} ${y} L${x} ${y-9} L${x+5} ${y} Z" fill="${C}"/>`;
@@ -177,7 +193,7 @@ const def=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${S}"/>`;
 const ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${S}"/>`;
 const cone=(x,y)=>`<path d="M${x-4} ${y+3} L${x} ${y-4} L${x+4} ${y+3} Z" fill="${O}"/>`;
 const arr=(d,c)=>`<path d="${d}" fill="none" stroke="${c||R}" stroke-width="2" stroke-linecap="round" marker-end="url(#${c===S?'ahd':'ah'})"/>`;
-const step=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="8" fill="${BG}" stroke="${S}" stroke-width="1.2"/><text x="${x}" y="${y+3.4}" text-anchor="middle" style="font-size:12px;fill:${S}">${ar(n)}</text></g>`;
+const step=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="11" fill="${BG}" stroke="${S}" stroke-width="1.2"/><text x="${x}" y="${y+6.5}" text-anchor="middle" style="font-size:18px;fill:${S}">${ar(n)}</text></g>`;
 const tx=(x,y,t,size)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:${size||12}px;fill:${S}">${t}</text>`;
 
 const D={
