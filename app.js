@@ -124,12 +124,15 @@ const IC={
  run:'<circle cx="14.5" cy="5" r="1.8"/><path d="M8 20l3-4 1.5-3-2-2.5 3-3 2.5 3 2.5 1"/><path d="M11 9l-3 1.5"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  warn:'<path d="M12 4.5L3.5 19.5h17L12 4.5z"/><path d="M12 10v4.5M12 17.2v.1"/>',
- arrow:'<path d="M19 12H5"/><path d="M10 7l-5 5 5 5"/>'
+ arrow:'<path d="M5 12h14"/><path d="M14 7l5 5-5 5"/>'
 };
 const I=(n,cls)=>`<svg class="ico ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n]||''}</svg>`;
  // التطبيق عربي بالكامل، لا توجد واجهة إنجليزية
 const L=(ar,en)=>lang()==='ar'?ar:(en||ar);
 const nm=a=>lang()==='ar'?a[1]:a[2]; // for catalog arrays [key,ar,en]
+
+const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function arabize(root){try{if(typeof lang==='function'&&lang()!=='ar')return;if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;while(n=w.nextNode())ns.push(n);for(const t of ns){const p=t.parentNode;if(!p)continue;const pn=p.nodeName;if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;const v=t.nodeValue;if(!/[0-9%]/.test(v))continue;t.nodeValue=v.replace(/[0-9]/g,c=>ARD[+c]).replace(/%/g,'٪')}}catch(e){}}
 function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;const v=document.querySelector('.view');if(v)v.insertBefore(t,v.firstChild);else document.body.appendChild(t);setTimeout(()=>{if(t.parentNode)t.remove()},3200)}
 // ---------- auth ----------
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -235,9 +238,9 @@ function bindAuth(){const f=$('#af');if(!f)return;f.onsubmit=async e=>{e.prevent
  else{const ok=await login(u,p);if(!ok)throw new Error(L('بيانات الدخول غير صحيحة','Wrong username or password'));render()}}catch(er){toast(er.message,true)}}}
 // ---------- Shell ----------
 const NAV=[['dash','home','الرئيسية','Dashboard','الرئيسية'],['players','user','اللاعبون','Players','لاعبون'],['squads','users','الفرق','Squads','فرق'],['att','calendar','الحضور','Attendance','حضور'],['compare','scale','مقارنة','Compare','مقارنة'],['tests','timer','الاختبارات','Tests','اختبارات'],['assistant','spark','المساعد','Assistant','مساعد'],['reports','file','التقارير','Reports','تقارير'],['learn','book','التعليم','Learn','تعليم'],['settings','gear','الإعدادات','Settings','إعدادات']];
-const BARNAV=['dash','players','tests','assistant','learn','settings'];
+const BARNAV=['dash','players','tests','learn','settings'];
 const SECCOL=['#c8102e','#e11d48','#ea580c','#d97706','#b45309','#9a3412','#8b0a1e','#475569','#c8102e','#d97706'];
-function secGrid(){const items=NAV.map((n,i)=>({n,i})).filter(o=>!BARNAV.includes(o.n[0]));return `<div class="secgrid">${items.map(o=>{const n=o.n,c=SECCOL[o.i%SECCOL.length];return `<a class="seccard" href="#/${n[0]}" style="border-top-color:${c}"><span class="sci" style="color:${c}">${I(n[1])}</span><b>${L(n[2],n[3])}</b></a>`}).join('')}</div>`}
+function secGrid(){const items=NAV.map((n,i)=>({n,i})).filter(o=>!BARNAV.includes(o.n[0]));items.sort((x,y)=>(x.n[0]==='assistant')-(y.n[0]==='assistant'));return `<div class="secgrid">${items.map(o=>{const n=o.n,c=SECCOL[o.i%SECCOL.length];return `<a class="seccard" href="#/${n[0]}" style="border-top-color:${c}"><span class="sci" style="color:${c}">${I(n[1])}</span><b>${L(n[2],n[3])}</b></a>`}).join('')}</div>`}
 function shell(body){const r=route[0]==='player'?'players':route[0];
  return`<div class="app"><aside class="side"><div class="brand">${I('ball')} <b>تتبع الأداء</b></div>${NAV.map(n=>`<a href="#/${n[0]}" class="${r===n[0]?'on':''}${BARNAV.includes(n[0])?'':' extra'}"><span class="ni">${I(n[1])}</span><em class="lbl">${L(n[2],n[3])}</em><em class="lbl-s">${n[4]||n[2]}</em></a>`).join('')}</aside>
  <main class="main"><header class="top"><button class="hb" data-act="back" aria-label="رجوع">${I('arrow')}</button><div class="tt">${esc(DB.settings.academy||L('منصة تتبع الأداء','Performance Tracker'))}</div><a class="hb" href="#/dash" aria-label="الرئيسية">${I('home')}</a></header>
@@ -640,7 +643,7 @@ function render(){const app=$('#app');document.documentElement.lang=lang();docum
  if(!ME){app.innerHTML=viewAuth();bindAuth();return}
  parseRoute();const r=route[0];let body;
  try{body=({dash:viewDash,players:viewPlayers,player:()=>viewPlayer(route[1]),squads:viewSquads,squad:()=>viewSquad(route[1]),att:viewAtt,compare:viewCompare,tests:viewTests,assistant:()=>viewAssistant(route[1]),reports:()=>viewReports(route[1],route[2]),learn:viewLearn,settings:viewSettings}[r]||viewDash)()}catch(e){console.error(e);body=`<div class="card"><p>${L('حدث خطأ في العرض','Render error')}: ${esc(e.message)}</p></div>`}
- const sy=window.scrollY;app.innerHTML=shell(body);
+ const sy=window.scrollY;app.innerHTML=shell(body);arabize(app);
  const fq=$('#fq');if(fq){fq.oninput=e=>{filters.q=e.target.value;const pos=e.target.selectionStart;render();const n=$('#fq');n.focus();n.setSelectionRange(pos,pos)};$('#fs').onchange=e=>{filters.squad=e.target.value;render()};$('#fp').onchange=e=>{filters.pos=e.target.value;render()}}
  bindAtt();bindCompare();bindAssistant();bindReports();
  const pa=$('#pa'),pb=$('#pb');if(pa){const upd=()=>{const A1=DB.evals.find(e=>e.id===pa.value),B1=DB.evals.find(e=>e.id===pb.value);$('#periodCmp').innerHTML=periodCmpHtml(A1,B1)};pa.onchange=upd;pb.onchange=upd;upd()}
