@@ -112,7 +112,7 @@ textarea{min-height:80px}
 .side a{border-radius:12px;color:var(--mu)}
 .side a.on{background:var(--card2);color:var(--ac)}
 .banner{background:var(--card2);border:1px solid var(--bd);color:var(--wn);border-radius:12px;font-size:.85rem}
-.toast{background:#111;color:#fff;border-radius:12px;transition:opacity .25s;bottom:calc(90px + env(safe-area-inset-bottom))}
+.toast{background:#111;color:#fff;border-radius:12px;transition:opacity .25s;bottom:calc(106px + env(safe-area-inset-bottom));z-index:99}
 .btn,.card,.side a,.tabs button{transition:none}
 .bf{background:var(--ac)}.bf.hi{background:var(--ac)}.bf.mid{background:var(--ac2)}.bf.lo{background:var(--wn)}.bf.vlo{background:var(--dn)}
 .mid{color:var(--ac2)}.lo{color:var(--wn)}.vlo{color:var(--dn)}
@@ -131,3 +131,14 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 .seccard .sci{display:flex}.seccard .sci .ico{width:34px;height:34px}
 .seccard b{font-size:1rem;font-weight:800;line-height:1.4}
 @media(max-width:860px){.side a.extra{display:none}}
+
+/* منع قطع النصوص في صفوف القوائم على العروض الضيقة */
+.lrow{flex-wrap:wrap;align-items:flex-start;gap:4px 8px}
+.lrow>span,.lrow>b,.lrow>a{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.lrow .muted,.lrow small{font-size:.8rem}
+.lrow2{flex-direction:column;align-items:flex-start;gap:2px}
+.lrow2 .muted{white-space:normal}
+
+/* التوست: شريط داخل تدفق الصفحة تحت الهيدر، لا يغطي أي نص */
+.toast{position:sticky;top:calc(54px + env(safe-area-inset-top,0px));bottom:auto;inset-inline:0;margin:0 0 12px;max-width:none;background:#1f2328;color:#fff;border-radius:10px;padding:10px 14px;text-align:center;font-weight:700;font-size:.95rem;z-index:9;box-shadow:none}
+.toast.err{background:#b42318;color:#fff}
