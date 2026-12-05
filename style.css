@@ -160,3 +160,15 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 .lesson summary{padding:10px 12px}
 /* كارت المقدمة: الشريط الأحمر جوّه الحدود */
 .note{overflow:hidden;border-radius:10px;border-inline-start-width:4px}
+
+/* ===== شاشة التعريف ===== */
+.intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px 20px;background:#f6f1e7;color:#1f2328}
+.intro h1{font-size:1.55rem;line-height:1.45;color:#c8102e;margin:0}
+.intro .lead{font-size:1rem;line-height:1.85;color:#3b3630;margin:0}
+.intro ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.intro li{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:1px solid #e2d9c6;border-radius:10px;padding:12px}
+.intro li b{display:block;font-size:.98rem;margin-bottom:3px;color:#1f2328}
+.intro li em{display:block;font-style:normal;font-size:.9rem;line-height:1.7;color:#6b6257}
+.intro .num{width:26px;height:26px;flex:0 0 26px;border:1.5px solid #c8102e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c8102e;font-size:.95rem;font-weight:700}
+.intro .go{margin-top:10px;background:#c8102e;color:#fff;border:0;border-radius:10px;padding:14px;font-size:1.05rem;font-weight:700;font-family:inherit;cursor:pointer}
+.intro .go:active{opacity:.9}
