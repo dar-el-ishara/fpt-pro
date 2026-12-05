@@ -473,7 +473,7 @@ function viewLearn(){
  const total=lessonCount();
  return pageHead(L('المركز التعليمي','Educational center'))+
  `<p class="note">${L('دروس كاملة بشرح مفصّل: عدد الدروس المتاحة الآن','Full lessons with detailed explanation. Lessons available now')}: <b>${total}</b>. ${L('المحتوى التعليمي باللغة العربية، وكل درس يذكر مصادره التي اعتمد عليها فعلاً.','Lesson content is in Arabic; every lesson lists the sources it actually used.')}</p>`+
- cats.map(c=>{const items=c[2].filter(k=>LESSONS[k]);if(!items.length)return'';return `<h3 class="gh">${c[1]} <small class="muted">(${items.length})</small></h3>`+items.map(lessonItem).join('')}).join('')}
+ cats.map(c=>{const items=c[2].filter(k=>LESSONS[k]);if(!items.length)return'';return `<h3 class="gh">${c[1]} <small class="muted">· ${items.length} ${L('دروس','lessons')}</small></h3>`+items.map(lessonItem).join('')}).join('')}
 'use strict';
 // ---------- Local assistant (rule-based, offline, uses only recorded data) ----------
 function analyze(pid){const evs=[...playerEvals(pid,'tech'),...playerEvals(pid,'tac')].sort((a,b)=>a.date.localeCompare(b.date));const keys={};
