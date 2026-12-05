@@ -152,18 +152,14 @@ function stepKindOf(txt){
 function wrapAr(t,max){var words=t.split(/\s+/),lines=[],cur='';for(var i=0;i<words.length;i++){var w=words[i];if((cur+' '+w).trim().length>max&&cur){lines.push(cur.trim());cur=w}else cur=cur+' '+w;if(lines.length===3)break}if(cur&&lines.length<3)lines.push(cur.trim());if(lines.length===3&&words.join(' ').length>lines.join(' ').length)lines[2]=lines[2].replace(/…?$/,'')+'…';return lines}
 window.stepIllustration=function(steps){
  if(!steps||!steps.length)return '';
- var pw=150,ph=170,gap=10,n=steps.length,W=(pw+gap)*n+gap;
- var s='<svg viewBox="0 0 '+W+' '+(ph+gap*2)+'" xmlns="http://www.w3.org/2000/svg" class="dgm steps-dgm" dir="rtl" role="img" aria-label="رسومات خطوات التمرين مرقمة">';
- for(var i=0;i<n;i++){
-  var x=W-gap-(i+1)*pw-i*gap,y=gap;
-  s+='<rect x="'+x+'" y="'+y+'" width="'+pw+'" height="'+ph+'" rx="10" fill="#14161d" stroke="#2a2f3a"/>';
-  s+='<circle cx="'+(x+pw-20)+'" cy="'+(y+20)+'" r="13" fill="#c8102e"/><text x="'+(x+pw-20)+'" y="'+(y+25)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">'+(i+1)+'</text>';
-  s+=stepGlyph(stepKindOf(steps[i]),x+pw/2,y+62);
-  var lines=wrapAr(steps[i],16);
-  for(var j=0;j<lines.length;j++)s+='<text x="'+(x+pw/2)+'" y="'+(y+105+j*15)+'" text-anchor="middle" font-size="11" fill="#e8e8e8">'+lines[j].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';
- }
- s+='</svg>';
- return s;
+ var cards=steps.map(function(st,i){
+  var g=stepGlyph(stepKindOf(st),60,60);
+  var n=(typeof ar==='function')?ar(i+1):String(i+1);
+  return '<div class="stepcard"><div class="steph"><span class="stepn">'+n+'</span>'+
+    '<svg class="stepg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'+g+'</svg></div>'+
+    '<p>'+String(st).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p></div>';
+ }).join('');
+ return '<div class="stepcards">'+cards+'</div>';
 };
 
 // After all scripts load, wrap renderLessonBody to append numbered step illustrations after the written steps.
