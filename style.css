@@ -192,3 +192,5 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 .stepcard .stepg{width:64px;height:64px;display:block}
 .stepcard p{font-size:18px;margin:0;color:var(--tx);line-height:1.6}
 details.lesson>summary{color:var(--ac);font-weight:800}
+
+h4.lh{color:var(--tx);font-weight:800}
