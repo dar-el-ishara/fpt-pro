@@ -53,3 +53,26 @@ pre.out{white-space:pre-wrap;font-family:inherit;background:var(--card2);border:
 .dgm{max-width:420px;margin:10px auto;display:block}
 .dgm text{fill:var(--tx);font-size:11px}.dgm .dm{fill:var(--mu);font-size:9px}
 .steps-dgm{display:block;width:100%;height:auto;margin:8px 0;overflow-x:auto}
+
+/* أيقونات SVG مرسومة داخلياً (لا تعتمد على خط رموز خارجي) */
+.ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;flex:0 0 auto}
+.logo .ico{width:1em;height:1em;vertical-align:0}
+.ei .ico{width:1em;height:1em;vertical-align:0}
+.brand .ico{width:1.05em;height:1.05em;vertical-align:-.12em;color:var(--ac)}
+.side a .ni{display:flex;align-items:center;justify-content:center;line-height:1}
+.side a .ni .ico{width:1.3em;height:1.3em}
+.side a .lbl-s{display:none}
+/* الشريط السفلي على الموبايل: مساحة آمنة + سطرين بدون قطع */
+@media(max-width:860px){
+ .side{position:fixed;bottom:0;top:auto;height:auto;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;z-index:20;border-inline-end:0;border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:3px;align-items:stretch;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .side .brand{display:none}
+ .side a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:5px 1px;font-size:.64rem;white-space:nowrap;line-height:1.75;min-height:52px;justify-content:center;align-items:center;margin:0;text-align:center}
+ .side a em{display:block;line-height:1.75;padding:0 0 1px;overflow:visible}
+ .side a .lbl{display:none}
+ .side a .lbl-s{display:block}
+ .side a .ni .ico{width:20px;height:20px}
+ .main{width:100%}
+ .view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
