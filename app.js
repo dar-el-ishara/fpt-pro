@@ -221,12 +221,26 @@ function downloadBlob(name,mime,data,isB64){
  const blob=isB64?new Blob([unb64(data)],{type:mime}):new Blob([data],{type:mime});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1000)}
 function resizeImg(file,max=240){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
-// يحافظ على ترتيب الأكواد المركّبة (خطط، أبعاد، نسب) في سياق RTL
-function fixNumDir(root){try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;while(n=w.nextNode())ns.push(n);
- const re=/([\u0660-\u0669]+(?:[-\u00d7\/:\.][\u0660-\u0669]+)+|[\u0660-\u0669]+\s*\u0645\u0646\s*[\u0660-\u0669]+|[\u0660-\u0669]+\s*\u0625\u0644\u0649\s*[\u0660-\u0669]+)/g;
- for(const t of ns){const p=t.parentNode;if(!p)continue;const pn=p.nodeName;if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;
-  const v=t.nodeValue;re.lastIndex=0;if(!re.test(v))continue;re.lastIndex=0;
-  t.nodeValue=v.replace(re,'\u200E$1\u200E')}}catch(e){}}
+// يعزل الأكواد المركّبة (خطط، تواريخ، نسب، أبعاد) كي لا يقلبها الرندر RTL
+function fixNumDir(root){try{
+ const re=/([\u0660-\u0669]+(?:[-\u00d7\/:\.][\u0660-\u0669]+)+)/g;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;
+ while(n=w.nextNode())ns.push(n);
+ for(const t of ns){
+  const v=t.nodeValue||'';re.lastIndex=0;if(!re.test(v))continue;re.lastIndex=0;
+  const par=t.parentNode;if(!par)continue;const pn=par.nodeName;
+  if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;
+  const isSvg=par.namespaceURI==='http://www.w3.org/2000/svg';
+  const frag=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(v))){
+   if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));
+   let el;
+   if(isSvg){el=document.createElementNS('http://www.w3.org/2000/svg','tspan');el.setAttribute('direction','ltr');el.setAttribute('unicode-bidi','isolate-override');}
+   else{el=document.createElement('span');el.setAttribute('dir','ltr');el.style.unicodeBidi='isolate-override';}
+   el.textContent=m[1];frag.appendChild(el);last=m.index+m[1].length;}
+  if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));
+  par.replaceChild(frag,t);}
+}catch(e){}}
 'use strict';
 let route=['dash'],ptab='overview',filters={q:'',squad:'',pos:''};
 const A={}; // actions
