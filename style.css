@@ -149,3 +149,8 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 /* بطاقة المساعد العريضة آخر شبكة الأقسام */
 .secgrid .seccard:last-child:nth-child(odd){grid-column:span 2;flex-direction:row;gap:10px;min-height:72px}
 .secgrid .seccard:last-child:nth-child(odd) b{font-size:1.05rem}
+
+/* شريط الأرقام المختصر تحت البانر */
+.statstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:0 0 10px;font-size:.9rem;color:var(--mu)}
+.statstrip b{color:var(--ac);font-size:1rem}
+.statstrip i{font-style:normal;color:var(--bd)}
