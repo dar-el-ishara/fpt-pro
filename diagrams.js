@@ -5,7 +5,7 @@ function lessonDiagram(key){
   if(!raw) return '';
   try{
     var doc=new DOMParser().parseFromString('<div>'+raw+'</div>','text/html');
-    var root=doc.body.firstChild, notes=[];
+    var root=doc.body.firstElementChild, notes=[];
     root.querySelectorAll('text').forEach(function(t){
       var txt=(t.textContent||'').trim();
       if(!/[0-9\u0660-\u0669]/.test(txt)) return;
