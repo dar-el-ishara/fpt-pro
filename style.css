@@ -154,3 +154,9 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 .statstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:0 0 10px;font-size:.9rem;color:var(--mu)}
 .statstrip b{color:var(--ac);font-size:1rem}
 .statstrip i{font-style:normal;color:var(--bd)}
+
+/* المركز التعليمي: عنوان الدرس بحجم مضبوط وسطرين متوازنين */
+.lesson summary b{font-size:1rem;line-height:1.65;display:block;text-wrap:balance;overflow-wrap:anywhere}
+.lesson summary{padding:10px 12px}
+/* كارت المقدمة: الشريط الأحمر جوّه الحدود */
+.note{overflow:hidden;border-radius:10px;border-inline-start-width:4px}
