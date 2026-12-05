@@ -220,6 +220,13 @@ function downloadBlob(name,mime,data,isB64){
  if(window.Android&&Android.saveFile){const b=isB64?data:btoa(unescape(encodeURIComponent(data)));Android.saveFile(name,mime,b);return}
  const blob=isB64?new Blob([unb64(data)],{type:mime}):new Blob([data],{type:mime});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1000)}
 function resizeImg(file,max=240){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+// يحافظ على ترتيب الأكواد المركّبة (خطط، أبعاد، نسب) في سياق RTL
+function fixNumDir(root){try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;while(n=w.nextNode())ns.push(n);
+ const re=/([\u0660-\u0669]+(?:[-\u00d7\/:\.][\u0660-\u0669]+)+)/g;
+ for(const t of ns){const p=t.parentNode;if(!p)continue;const pn=p.nodeName;if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;
+  const v=t.nodeValue;re.lastIndex=0;if(!re.test(v))continue;re.lastIndex=0;
+  t.nodeValue=v.replace(re,'\u200E$1\u200E')}}catch(e){}}
 'use strict';
 let route=['dash'],ptab='overview',filters={q:'',squad:'',pos:''};
 const A={}; // actions
@@ -664,7 +671,7 @@ function render(){const app=$('#app');
  if(!ME){app.innerHTML=viewAuth();bindAuth();return}
  parseRoute();const r=route[0];let body;
  try{body=({dash:viewDash,players:viewPlayers,player:()=>viewPlayer(route[1]),squads:viewSquads,squad:()=>viewSquad(route[1]),att:viewAtt,compare:viewCompare,tests:viewTests,assistant:()=>viewAssistant(route[1]),reports:()=>viewReports(route[1],route[2]),learn:viewLearn,settings:viewSettings}[r]||viewDash)()}catch(e){console.error(e);body=`<div class="card"><p>${L('حدث خطأ في العرض','Render error')}: ${esc(e.message)}</p></div>`}
- const sy=window.scrollY;app.innerHTML=shell(body);arabize(app);
+ const sy=window.scrollY;app.innerHTML=shell(body);arabize(app);fixNumDir(app);
  const fq=$('#fq');if(fq){fq.oninput=e=>{filters.q=e.target.value;const pos=e.target.selectionStart;render();const n=$('#fq');n.focus();n.setSelectionRange(pos,pos)};$('#fs').onchange=e=>{filters.squad=e.target.value;render()};$('#fp').onchange=e=>{filters.pos=e.target.value;render()}}
  bindAtt();bindCompare();bindAssistant();bindReports();
  const pa=$('#pa'),pb=$('#pb');if(pa){const upd=()=>{const A1=DB.evals.find(e=>e.id===pa.value),B1=DB.evals.find(e=>e.id===pb.value);$('#periodCmp').innerHTML=periodCmpHtml(A1,B1)};pa.onchange=upd;pb.onchange=upd;upd()}
