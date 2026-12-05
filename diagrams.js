@@ -9,8 +9,6 @@ function lessonDiagram(key){
     root.querySelectorAll('text').forEach(function(t){
       var txt=(t.textContent||'').trim();
       if(!/[0-9\u0660-\u0669]/.test(txt)) return;
-      var st=t.getAttribute('style')||'';
-      if(st.indexOf('font-size:18px')>=0) return;
       notes.push(txt); t.remove();
     });
     var line=notes.length?('<p class="dgmnotes">'+notes.map(function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}).join(' · ')+'</p>'):'';
