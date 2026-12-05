@@ -142,3 +142,10 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 /* التوست: شريط داخل تدفق الصفحة تحت الهيدر، لا يغطي أي نص */
 .toast{position:sticky;top:calc(54px + env(safe-area-inset-top,0px));bottom:auto;inset-inline:0;margin:0 0 12px;max-width:none;background:#1f2328;color:#fff;border-radius:10px;padding:10px 14px;text-align:center;font-weight:700;font-size:.95rem;z-index:9;box-shadow:none}
 .toast.err{background:#b42318;color:#fff}
+
+/* الشريط السفلي: العنصر الفعّال لون فقط بدون بلوك خلفية */
+.side a.on{background:transparent;box-shadow:none;transform:none;color:var(--ac)}
+.side a.on .ni .ico{color:var(--ac)}
+/* بطاقة المساعد العريضة آخر شبكة الأقسام */
+.secgrid .seccard:last-child:nth-child(odd){grid-column:span 2;flex-direction:row;gap:10px;min-height:72px}
+.secgrid .seccard:last-child:nth-child(odd) b{font-size:1.05rem}
