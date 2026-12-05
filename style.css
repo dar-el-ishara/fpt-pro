@@ -184,3 +184,11 @@ th{color:var(--mu);font-size:.85rem}td,th{padding:8px;border-bottom:1px solid va
 /* تعليقات الرسومات: HTML تحت الرسم بحجم مقروء */
 .dgmnotes{font-size:22px;line-height:1.75;color:var(--mu);margin:6px 0 12px;padding-inline-start:14px;border-inline-start:3px solid var(--ac)}
 .dgm{width:100%;max-width:340px}
+
+.stepcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stepcard{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.stepcard .steph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.stepcard .stepn{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#c8102e;color:#fff;font-size:18px;font-weight:700;flex:0 0 30px;line-height:1}
+.stepcard .stepg{width:64px;height:64px;display:block}
+.stepcard p{font-size:18px;margin:0;color:var(--tx);line-height:1.6}
+details.lesson>summary{color:var(--ac);font-weight:800}
