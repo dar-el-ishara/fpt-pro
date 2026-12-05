@@ -163,3 +163,106 @@ window.addEventListener('load',function(){
  wrapped._stepsWrapped=true;
  window.renderLessonBody=wrapped;
 });
+
+// ---- Technical lesson step diagrams (top view, numbered steps) ----
+(function(){
+const S='#1f2328', R='#c8102e', O='#d97706', L='#e2d9c6', BG='#fffaf0';
+const AN=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar=n=>String(n).split('').map(c=>AN[+c]).join('');
+const DEFS='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+R+'"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+S+'"/></marker></defs>';
+const svg=inner=>`<svg viewBox="0 0 320 184" class="dgm" role="img">${DEFS}${inner}</svg>`;
+const box=(x,y,w,h,dash)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${L}" stroke-width="1.5"${dash?' stroke-dasharray="5 4"':''}/>`;
+const atk=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${R}"/>`;
+const def=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${S}"/>`;
+const ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${S}"/>`;
+const cone=(x,y)=>`<path d="M${x-4} ${y+3} L${x} ${y-4} L${x+4} ${y+3} Z" fill="${O}"/>`;
+const arr=(d,c)=>`<path d="${d}" fill="none" stroke="${c||R}" stroke-width="2" stroke-linecap="round" marker-end="url(#${c===S?'ahd':'ah'})"/>`;
+const step=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="8" fill="${BG}" stroke="${S}" stroke-width="1.2"/><text x="${x}" y="${y+3.4}" text-anchor="middle" style="font-size:9px;fill:${S}">${ar(n)}</text></g>`;
+const tx=(x,y,t,size)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:${size||9}px;fill:${S}">${t}</text>`;
+
+const D={
+ control:()=>svg(box(30,20,260,110)+
+   atk(80,55)+ball(88,58)+arr('M95 60 q10 8 4 18',R)+
+   atk(150,45)+ball(158,48)+arr('M165 50 q10 8 4 18',R)+
+   atk(220,80)+ball(228,83)+arr('M235 85 q-8 10 -18 6',R)+
+   atk(120,105)+ball(128,108)+arr('M135 110 q10 -6 8 -16',R)+
+   tx(160,176,'مساحة ١٥×١٥ · كرة لكل لاعب · رأس مرفوع')+step(40,140,1)+step(56,140,2)+step(72,140,3)),
+
+ firsttouch:()=>svg(box(25,25,270,100)+
+   atk(150,75)+ball(150,88)+
+   arr('M265 60 L175 72',S)+tx(255,52,'التمريرة')+
+   box(45,55,34,34,true)+tx(62,105,'مربع الهدف')+
+   arr('M140 80 L85 75',R)+step(150,120,1)+step(105,120,2)+step(62,120,3)),
+
+ shortpass:()=>svg(box(25,25,270,100)+
+   atk(70,45)+ball(78,48)+arr('M85 50 L145 70',R)+
+   atk(155,75)+ball(163,78)+arr('M168 80 L225 60',R)+
+   atk(230,52)+ball(238,55)+arr('M235 48 L80 40',S)+
+   tx(160,176,'٤×٤+٣ · ثلاث لمسات كحد أقصى')+step(60,140,1)+step(160,140,2)+step(250,140,3)),
+
+ longpass:()=>svg(box(25,25,120,100)+box(175,25,120,100)+
+   `<line x1="160" y1="25" x2="160" y2="125" stroke="${L}" stroke-width="1.5" stroke-dasharray="5 4"/>`+
+   atk(60,70)+ball(68,73)+arr('M78 70 Q160 30 210 62',R)+
+   atk(215,65)+ball(223,68)+arr('M225 72 L245 100',R)+
+   tx(160,176,'تحويل اللعب إلى الجهة الفارغة')+step(60,140,1)+step(215,140,2)),
+
+ passacc:()=>svg(box(25,30,270,95)+
+   atk(60,78)+ball(68,81)+arr('M78 78 L215 78',R)+
+   atk(225,78)+box(238,70,18,18,true)+tx(247,105,'مربع ١×١')+
+   tx(160,45,'١٢ متراً')+`<line x1="60" y1="55" x2="225" y2="55" stroke="${L}" stroke-width="1" stroke-dasharray="4 4"/>`+
+   tx(160,176,'١٠ تمريرات متتالية تلمس المربع')+step(60,140,1)+step(225,140,2)),
+
+ dribble:()=>svg(box(25,25,270,100)+
+   `<line x1="60" y1="25" x2="60" y2="125" stroke="${L}" stroke-width="1.5"/>`+
+   `<line x1="260" y1="25" x2="260" y2="125" stroke="${L}" stroke-width="1.5"/>`+
+   atk(80,75)+ball(88,78)+arr('M92 80 Q130 50 165 72',R)+def(180,78)+
+   arr('M175 70 Q205 55 240 70',R)+tx(160,176,'قناة ٨ أمتار · استلام أثناء الحركة')+
+   step(80,140,1)+step(180,140,2)+step(240,140,3)),
+
+ mastery:()=>svg(box(25,25,270,100)+
+   cone(80,40)+cone(120,105)+cone(165,40)+cone(210,105)+
+   atk(50,75)+ball(58,78)+arr('M62 78 Q80 45 100 72 Q120 100 140 72 Q160 45 180 72 Q200 100 225 72',R)+
+   tx(160,176,'تحكم قريب · باطن ثم خارجي ثم نعل')+step(50,140,1)+step(140,140,2)+step(225,140,3)),
+
+ shootacc:()=>svg(`<rect x="110" y="14" width="100" height="16" fill="none" stroke="${S}" stroke-width="2"/>`+
+   `<rect x="114" y="18" width="14" height="8" fill="${L}"/><rect x="192" y="18" width="14" height="8" fill="${L}"/>`+
+   box(35,45,250,80)+atk(160,100)+ball(160,110)+
+   arr('M150 96 L125 34',R)+arr('M170 96 L196 34',R)+
+   tx(160,176,'٤ مناطق في المرمى · ١٠ تسديدات')+step(160,140,1)+step(125,70,2)+step(196,70,3)),
+
+ finish:()=>svg(`<rect x="110" y="14" width="100" height="16" fill="none" stroke="${S}" stroke-width="2"/>`+
+   box(30,45,260,80)+atk(250,60)+ball(250,70)+arr('M245 72 Q200 95 165 88',R)+
+   atk(150,90)+arr('M150 84 L145 40',R)+def(175,75)+
+   tx(160,176,'عرضية مرتدة · إنهاء داخل ٥ ثوانٍ')+step(250,140,1)+step(150,140,2)+step(145,140,3)),
+
+ weakfoot:()=>svg(box(25,30,270,95)+
+   atk(120,78)+ball(128,81)+arr('M135 76 L215 62',R)+arr('M132 86 L210 100',S)+
+   tx(240,60,'القوية')+tx(238,106,'الضعيفة')+
+   box(215,52,26,26,true)+box(210,92,26,26,true)+
+   tx(160,176,'نصف كل تمرين بالقدم الضعيفة')+step(120,140,1)+step(228,140,2)),
+
+ cross:()=>svg(`<rect x="110" y="14" width="100" height="16" fill="none" stroke="${S}" stroke-width="2"/>`+
+   box(30,45,260,80)+atk(255,95)+ball(255,105)+arr('M250 100 Q200 60 150 45',R)+
+   atk(120,52)+arr('M115 58 L135 40',R)+atk(175,95)+arr('M180 95 L170 50',R)+
+   tx(160,176,'توقيت الجري قبل العرضية')+step(255,140,1)+step(175,140,2)),
+
+ header:()=>svg(box(25,30,270,95)+
+   atk(80,80)+ball(80,62)+arr('M80 58 Q120 22 160 55',S)+
+   atk(170,72)+arr('M170 66 Q150 95 105 92',R)+
+   tx(120,45,'رمي')+tx(160,110,'تخفيف إلى القدم')+
+   tx(160,176,'٢–٣ دقائق فقط · الجبهة لا قمة الرأس')+step(80,140,1)+step(170,140,2)),
+
+ attack1v1:()=>svg(`<rect x="110" y="14" width="100" height="16" fill="none" stroke="${S}" stroke-width="2"/>`+
+   box(30,45,260,80)+atk(255,60)+ball(255,70)+arr('M250 70 Q200 78 170 80',R)+
+   def(160,82)+arr('M158 74 Q130 60 120 44',R)+
+   tx(160,176,'دخول للداخل · قرار واحد · إنهاء')+step(255,140,1)+step(160,140,2)+step(120,140,3)),
+
+ defend:()=>svg(`<rect x="110" y="14" width="100" height="16" fill="none" stroke="${S}" stroke-width="2"/>`+
+   box(30,45,260,80)+atk(200,70)+ball(200,60)+arr('M196 62 Q160 55 130 50',S)+
+   def(175,78)+`<path d="M175 78 Q190 95 220 100" fill="none" stroke="${R}" stroke-width="2" stroke-dasharray="5 4"/>`+
+   tx(150,120,'المسار المسموح: للخارج')+
+   tx(160,176,'أغلق الداخل · لا تدخل قبل المساندة')+step(200,140,1)+step(175,140,2))
+};
+Object.assign(window.DGMS||{},D);
+window.DGMS=Object.assign(window.DGMS||{},D);
+})();
