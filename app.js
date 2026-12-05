@@ -223,7 +223,7 @@ function resizeImg(file,max=240){return new Promise((res,rej)=>{const r=new File
 
 // يحافظ على ترتيب الأكواد المركّبة (خطط، أبعاد، نسب) في سياق RTL
 function fixNumDir(root){try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const ns=[];let n;while(n=w.nextNode())ns.push(n);
- const re=/([\u0660-\u0669]+(?:[-\u00d7\/:\.][\u0660-\u0669]+)+)/g;
+ const re=/([\u0660-\u0669]+(?:[-\u00d7\/:\.][\u0660-\u0669]+)+|[\u0660-\u0669]+\s*\u0645\u0646\s*[\u0660-\u0669]+|[\u0660-\u0669]+\s*\u0625\u0644\u0649\s*[\u0660-\u0669]+)/g;
  for(const t of ns){const p=t.parentNode;if(!p)continue;const pn=p.nodeName;if(pn==='INPUT'||pn==='TEXTAREA'||pn==='SCRIPT'||pn==='STYLE')continue;
   const v=t.nodeValue;re.lastIndex=0;if(!re.test(v))continue;re.lastIndex=0;
   t.nodeValue=v.replace(re,'\u200E$1\u200E')}}catch(e){}}
