@@ -17,7 +17,7 @@ function lessonDiagram(key){
   }catch(e){ return raw; }
 }
 window.DGMS=(function(){
-const C='#38bdf8',M='#93a1c0',B='#22304d';
+const C='#1f2328',M='#8a7f6d',B='#e2d9c6';
 const cone=(x,y)=>`<path d="M${x-5} ${y} L${x} ${y-9} L${x+5} ${y} Z" fill="${C}"/>`;
 const line=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${d?M:C}" stroke-width="1.5" ${d?'stroke-dasharray="4 3"':''}/>`;
 const lbl=(x,y,t,cls)=>`<text x="${x}" y="${y}" text-anchor="middle" class="${cls||''}">${t}</text>`;
@@ -39,38 +39,38 @@ sprint:()=>svg(400,150,
  lbl(200,85,'المسافة الرسمية للاختبار مقيسة بشريط لا بالخطوات','dm')+
  lbl(40,60,'وضع ثابت','dm')+`<text x="360" y="60" text-anchor="middle" class="dm">التوقيت يقف عند الصدر</text>`),
 illinois:()=>svg(400,230,
- lbl(200,16,'مضمار إلينوي: 10 م طولاً × 5 م عرضاً (المقاسات الرسمية)')+
+ lbl(200,16,'مضمار إلينوي: طوله ١٠ أمتار، وعرضه ٥ أمتار (المقاسات الرسمية)')+
  cone(200,40)+cone(60,60)+cone(340,60)+
  cone(200,80)+cone(200,120)+cone(200,160)+
  cone(60,200)+cone(340,200)+
  line(200,40,60,60,1)+line(60,60,200,80,1)+line(200,80,200,120,1)+line(200,120,200,160,1)+line(200,160,60,200,1)+line(60,200,340,200,1)+
  lbl(200,215,'يبدأ اللاعب نائماً على بطنه عند المخروط السفلي ثم يتبع المسار','dm')+lbl(330,30,'↑ البداية','dm')+runOnce('M200 44 L60 62 L200 82 L200 158 L62 198 L336 198',9)),
 t505:()=>svg(400,180,
- lbl(200,18,'اختبار 505: 10 م اندفاع + 5 م دوران 180° + 5 م عودة')+
+ lbl(200,18,'اختبار ٥٠٥: اندفاع ١٠ أمتار، ثم دوران ١٨٠ درجة، ثم عودة ٥ أمتار')+
  line(40,120,360,120)+
  cone(40,120)+cone(280,120)+cone(360,120)+
- lbl(40,140,'البداية')+lbl(280,140,'خط الدوران 15 م')+lbl(360,140,'خط 10 م')+
- lbl(160,105,'يندفع 10 م ثم يعود','dm')+
+ lbl(40,140,'البداية')+lbl(280,140,'خط الدوران ١٥ مترًا')+lbl(360,140,'خط ١٠ أمتار')+
+ lbl(160,105,'يندفع ١٠ أمتار ثم يعود','dm')+
  `<path d="M285 110 A 14 14 0 1 1 285 130" fill="none" stroke="${C}" stroke-width="1.5"/>`+
- lbl(320,90,'دوران 180° على الخط','dm')+runLoop('M44 120 L276 120 L44 120',6)),
+ lbl(320,90,'دوران ١٨٠ درجة على الخط','dm')+runLoop('M44 120 L276 120 L44 120',6)),
 ttest:()=>svg(400,200,
- lbl(200,16,'اختبار T: جري أمامي 9.14 م ثم جانبي 4.57 م لكل جهة ثم رجوع خلفياً')+
+ lbl(200,16,'اختبار T: جري أمامي ٩٫١٤ متر، ثم جانبي ٤٫٥٧ متر لكل جهة، ثم رجوع خلفيًا')+
  cone(200,170)+cone(200,60)+cone(60,60)+cone(340,60)+
  line(200,170,200,60,1)+line(200,60,60,60,1)+line(200,60,340,60,1)+
  lbl(200,190,'البداية A')+lbl(200,50,'B')+lbl(60,50,'C')+lbl(340,50,'D')+
  lbl(280,120,'A→B أمامياً','dm')+lbl(130,80,'B→C جانباً','dm')+lbl(280,80,'C→D جانباً ثم D→B ثم B→A خلفياً','dm')+runLoop('M200 166 L200 64 L64 60 L336 60 L200 64 L200 166',10)),
 yoyo:()=>svg(400,190,
- lbl(200,16,'يويو المتقطع: جري 2×20 م بإيقاع صوتي ثم تعافٍ نشط 10 ثوانٍ')+
+ lbl(200,16,'يويو المتقطع: جري ٢٠ مترًا ذهابًا وعودة بإيقاع صوتي، ثم تعافٍ نشط ١٠ ثوانٍ')+
  line(60,80,340,80)+line(60,140,340,140)+
  cone(60,80)+cone(340,80)+cone(60,140)+cone(340,140)+
- lbl(200,70,'مسار الجري 20 م')+lbl(200,160,'مسار التعافي 5 م (مشي/هرولة)','dm')+
+ lbl(200,70,'مسار الجري ٢٠ مترًا')+lbl(200,160,'مسار التعافي ٥ أمتار (مشي أو هرولة)','dm')+
  lbl(60,60,'B','dm')+lbl(340,60,'A','dm')+lbl(60,175,'C','dm')+
  lbl(200,105,'A → B → A = شوط واحد، والإيقاع يتسارع تدريجياً','dm')+runLoop('M336 80 L64 80 L336 80 L336 138 L64 138 L336 80',9)),
 beep:()=>svg(400,150,
- lbl(200,16,'اختبار البيب: مكوك 20 م بين خطين مع صافرات تتسارع')+
+ lbl(200,16,'اختبار البيب: مكوك ٢٠ مترًا بين خطين مع صافرات تتسارع')+
  line(60,80,340,80)+cone(60,80)+cone(340,80)+
  lbl(60,105,'الخط 1')+lbl(340,105,'الخط 2')+
- lbl(200,65,'20 م')+
+ lbl(200,65,'٢٠ مترًا')+
  lbl(200,130,'تصل قبل الصافرة أو تُحتسب محاولة فاشلة؛ التوقف بعد فشلتين متتاليتين','dm')+runLoop('M64 80 L336 80 L64 80',4.5)),
 broad:()=>svg(400,150,
  lbl(200,16,'القفز العريض من الثبات')+
@@ -116,7 +116,7 @@ balance:()=>svg(400,200,
  `<g><animateTransform attributeName="transform" type="rotate" values="-3 200 168;3 200 168;-3 200 168" dur="4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>`+
  '<line x1="200" y1="168" x2="200" y2="120" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"/>'+
  '<path d="M200 120 L186 96 M200 120 L214 96 M200 120 L200 84" stroke="#e8e8e8" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
- '<path d="M200 120 L176 140" stroke="#93a1c0" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+ '<path d="M200 120 L176 140" stroke="#8a7f6d" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
  '<circle cx="200" cy="72" r="9" fill="#f76b15"/>'+
  '</g>'+
  `<g><circle cx="340" cy="60" r="16" fill="none" stroke="#f76b15" stroke-width="2"/><line x1="340" y1="60" x2="340" y2="48" stroke="#f76b15" stroke-width="2" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 340 60" to="360 340 60" dur="10s" repeatCount="indefinite"/></line></g>`+
@@ -126,12 +126,12 @@ pitch:(zones)=>{const Z={gk:[200,315],cb1:[140,255],cb2:[260,255],lb:[60,230],rb
  return svg(400,345,`<rect x="30" y="15" width="340" height="315" rx="8" fill="none" stroke="${B}" stroke-width="2"/>`+
  line(30,172,370,172)+`<circle cx="200" cy="172" r="34" fill="none" stroke="${B}" stroke-width="2"/>`+
  `<rect x="120" y="15" width="160" height="55" fill="none" stroke="${B}" stroke-width="2"/><rect x="120" y="275" width="160" height="55" fill="none" stroke="${B}" stroke-width="2"/>`+dots+
- lbl(200,342,'المراكز المضيئة هي موضوع هذا الدرس (الشكل توضيحي لطريقة 4-2-3-1)','dm'))}
+ lbl(200,342,'المراكز المضيئة هي موضوع هذا الدرس (الشكل توضيحي لطريقة ٤-٢-٣-١)','dm'))}
 }})();
 
 // Numbered step illustrations: one drawn panel per written step (dark/red/orange, Arabic only).
 function stepGlyph(kind,x,y){
- var R='#e5484d',O='#f76b15',T='#e8e8e8';
+ var R='#c8102e',O='#f76b15',T='#e8e8e8';
  if(kind==='cone')return '<path d="M'+(x-9)+','+(y+8)+' L'+x+','+(y-10)+' L'+(x+9)+','+(y+8)+' Z" fill="'+O+'"/><rect x="'+(x-12)+'" y="'+(y+8)+'" width="24" height="3" rx="1.5" fill="'+O+'"/>';
  if(kind==='ball')return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+T+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+R+'"/>';
  if(kind==='watch')return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+O+'" stroke-width="2"/><path d="M'+x+','+y+' L'+x+','+(y-6)+' M'+x+','+y+' L'+(x+4)+','+y+'" stroke="'+O+'" stroke-width="2" stroke-linecap="round"/><rect x="'+(x-2)+'" y="'+(y-13)+'" width="4" height="4" fill="'+O+'"/>';
@@ -157,7 +157,7 @@ window.stepIllustration=function(steps){
  for(var i=0;i<n;i++){
   var x=W-gap-(i+1)*pw-i*gap,y=gap;
   s+='<rect x="'+x+'" y="'+y+'" width="'+pw+'" height="'+ph+'" rx="10" fill="#14161d" stroke="#2a2f3a"/>';
-  s+='<circle cx="'+(x+pw-20)+'" cy="'+(y+20)+'" r="13" fill="#e5484d"/><text x="'+(x+pw-20)+'" y="'+(y+25)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">'+(i+1)+'</text>';
+  s+='<circle cx="'+(x+pw-20)+'" cy="'+(y+20)+'" r="13" fill="#c8102e"/><text x="'+(x+pw-20)+'" y="'+(y+25)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">'+(i+1)+'</text>';
   s+=stepGlyph(stepKindOf(steps[i]),x+pw/2,y+62);
   var lines=wrapAr(steps[i],16);
   for(var j=0;j<lines.length;j++)s+='<text x="'+(x+pw/2)+'" y="'+(y+105+j*15)+'" text-anchor="middle" font-size="11" fill="#e8e8e8">'+lines[j].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';
@@ -201,7 +201,7 @@ const D={
    atk(150,45)+ball(158,48)+arr('M165 50 q10 8 4 18',R)+
    atk(220,80)+ball(228,83)+arr('M235 85 q-8 10 -18 6',R)+
    atk(120,105)+ball(128,108)+arr('M135 110 q10 -6 8 -16',R)+
-   tx(160,176,'مساحة ١٥×١٥ · كرة لكل لاعب · رأس مرفوع')+step(40,140,1)+step(56,140,2)+step(72,140,3)),
+   tx(160,176,'مساحة ١٥ مترًا في ١٥ مترًا · كرة لكل لاعب · رأس مرفوع')+step(40,140,1)+step(56,140,2)+step(72,140,3)),
 
  firsttouch:()=>svg(box(25,25,270,100)+
    atk(150,75)+ball(150,88)+
@@ -213,7 +213,7 @@ const D={
    atk(70,45)+ball(78,48)+arr('M85 50 L145 70',R)+
    atk(155,75)+ball(163,78)+arr('M168 80 L225 60',R)+
    atk(230,52)+ball(238,55)+arr('M235 48 L80 40',S)+
-   tx(160,176,'٤×٤+٣ · ثلاث لمسات كحد أقصى')+step(60,140,1)+step(160,140,2)+step(250,140,3)),
+   tx(160,176,'٤ ضد ٤ زائد ٣ · ثلاث لمسات كحد أقصى')+step(60,140,1)+step(160,140,2)+step(250,140,3)),
 
  longpass:()=>svg(box(25,25,120,100)+box(175,25,120,100)+
    `<line x1="160" y1="25" x2="160" y2="125" stroke="${L}" stroke-width="1.5" stroke-dasharray="5 4"/>`+
@@ -223,7 +223,7 @@ const D={
 
  passacc:()=>svg(box(25,30,270,95)+
    atk(60,78)+ball(68,81)+arr('M78 78 L215 78',R)+
-   atk(225,78)+box(238,70,18,18,true)+tx(247,105,'مربع ١×١')+
+   atk(225,78)+box(238,70,18,18,true)+tx(247,105,'مربع متر في متر')+
    tx(160,45,'١٢ متراً')+`<line x1="60" y1="55" x2="225" y2="55" stroke="${L}" stroke-width="1" stroke-dasharray="4 4"/>`+
    tx(160,176,'١٠ تمريرات متتالية تلمس المربع')+step(60,140,1)+step(225,140,2)),
 
